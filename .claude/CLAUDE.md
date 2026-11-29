@@ -439,6 +439,9 @@ minute later.  Read into a variable first, then write.  It applies to every file
 (2026-10-15) appending lines to a conformance `.expected` file, which came out with only the appended lines.  And READ the `--stat` before the commit runs: a chain
 that prints `27863 -` and commits anyway gates nothing — when a scripted edit's expected line counts are known,
 assert them in the script (or check `git diff --numstat`) before the commit.
+It bit again (2026-11-28) the same way, in a one-off script appending a test's new lines to its `.expected`
+(`open(E, 'w').write(open(E).read() + new)`); only the test's next run, which found 22 lines missing, showed it.
+Write such an append as `old = open(E).read()` on one line and the write on the next.
 
 **When removing an entry by position (scripted edit), end the cut at the next heading of ANY level, and check the diff before committing.** This has bitten: a script that cut an entry "up to the next `### `" also swept away the `## Performance` section header and its how-to-measure intro that sat between the entry and the next `###` — pushed, and only noticed several commits later. Stop at the first line starting with `#` of any level, then read `git diff` to confirm only the intended entry is gone.
 A line of a body can start with `#` too -- a wrapped `#[build(...)]` -- so test for a heading as `#` marks and a
