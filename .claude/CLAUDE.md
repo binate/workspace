@@ -103,6 +103,8 @@ that is for interoperability, not a statement of rank.
   `bnfmt -w` on the edited file caught it.  A boolean named for the comparison it records is the usual way in.
   It bit again (2026-11-20) in a scratch probe program: a struct field named `in` (an `Outer` holding an `Inner`);
   the compile failed with `expected ; or }` at the field's use.  A field named for its type is the same trap.
+  It bit again (2026-11-29): a unit-test local holding the source of a generic type `Box` was named `box`;
+  `bnfmt --check` on the edited test caught it before any build.
 
 ### Problem-Solving Approach
 
