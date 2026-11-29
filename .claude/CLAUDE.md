@@ -105,6 +105,8 @@ that is for interoperability, not a statement of rank.
   the compile failed with `expected ; or }` at the field's use.  A field named for its type is the same trap.
   It bit again (2026-11-29): a unit-test local holding the source of a generic type `Box` was named `box`;
   `bnfmt --check` on the edited test caught it before any build.
+  It bit again (2026-11-29) in a scratch probe, as on 2026-11-20: a struct field named `in` (beside `arr`, `ms`),
+  and the probe's `bnc --emit-llvm` failed with `expected type`.  Run `bnfmt` on a probe before compiling it.
 
 ### Problem-Solving Approach
 
