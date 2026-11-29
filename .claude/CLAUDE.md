@@ -107,6 +107,8 @@ that is for interoperability, not a statement of rank.
   `bnfmt --check` on the edited test caught it before any build.
   It bit again (2026-11-29) in a scratch probe, as on 2026-11-20: a struct field named `in` (beside `arr`, `ms`),
   and the probe's `bnc --emit-llvm` failed with `expected type`.  Run `bnfmt` on a probe before compiling it.
+  It bit a third time that day: in a new unit test, a local holding the record of a type `Box` was named `box`,
+  beside `crate` and `sizer` for `Crate` and `Sizer`; `bnfmt --check` caught it.  Name it for its role (`boxType`).
 
 ### Problem-Solving Approach
 
