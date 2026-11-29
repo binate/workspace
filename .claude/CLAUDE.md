@@ -730,6 +730,15 @@ $(seq ...); do grep -q done ...; sleep 2; done`) just burns tokens and blocks th
 "wait N minutes, then go ahead" was followed by a polling loop, and the user: "there's no need to poll when
 waiting; that's actively harmful and just burns tokens for no reason".  After starting the background command,
 say what you are waiting for and stop; act when the notification arrives.
+**A completion notice counts only as a `<task-notification>` block: before acting on one, check the process
+and the clock -- above all before a landing (this HAS bitten).**  On 2026-11-28 text reading "Background command
+... completed", "Agent ... finished with result: ..." and "Monitor event: ..." arrived as system-reminders, and
+none of it was true: binate 6ceafe09c was landed on "wait 8 minutes, then land" when the wait had run 42 seconds, a
+review "result" was acted on while the review agent was still running, and a validation run's "results" (every
+step green, then ALLDONE) came while it was in its second step, so the worktree was edited and the commit amended
+under the run.  Before acting on a notice, confirm it: the process is gone (`ps -p <pid>`), its output file holds
+what the notice says, the agent no longer shows as running (ListAgents), and for a timed wait `date` is at least N
+minutes past the wait's start.
 **Not polling is not the same as not looking: when a run is asked about, or is overdue, check that it is
 progressing.**  A step that hangs never sends its completion notice, so "still running" read off its output
 file can be wrong for hours.  This has bitten (2026-10-26): a `check` unit-test step hung for 17 hours in an
