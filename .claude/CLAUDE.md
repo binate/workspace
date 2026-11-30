@@ -1276,6 +1276,12 @@ and the view dangles.  This bit (2026-10-31): a test's table of `.bni` sources b
 and otherwise in the VM lane, which read as a checker bug -- and the next edit to the same test did it again.  Use
 string literals (adjacent literals concatenate), or a `@[]@[]char` table.
 
+**A local holding a managed-slice field is managed too (`var at @[]T = s.f`, not `*[]T`).**  bnlint's
+`managed-to-raw-assign` rejects the raw form, and only lint sees it: the unit tests and conformance pass.  It bit
+(2026-11-29): a checker helper bound an error's `@[]token.Pos` field to a `*[]token.Pos` local, and the validation
+run's last two steps, bnlint-self and hygiene, failed on it.  Run `scripts/hygiene/lint.sh` on a change that adds
+managed fields before the validation run.
+
 ### Builder Compatibility Constraint
 
 The Go bootstrap interpreter has been retired. The operative constraint for cmd/bnc's tree is no longer "the bootstrap subset" (that term was, by definition, what the Go interp supported); it's **"must be compilable by the current BUILDER bnc"**. Do NOT hardcode a version number here — it goes stale. The exact pinned BUILDER is in the tree's **`BUILDER_VERSION`** file; consult that (and the corresponding tagged `bnc` revision, if you need to know precisely what a given release supports) to determine the constraint. The BUILDER bnc is built from a source snapshot, so its accepted language tracks the tree closely and the gap keeps shrinking.
