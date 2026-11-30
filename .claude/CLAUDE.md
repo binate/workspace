@@ -516,6 +516,12 @@ deferred call, decided by a pre-pass that runs before the function's locals exis
 and only the next validation run caught it.  Run every new test on the fixed build before committing
 it, and isolate per-path variants the same way in both directions.
 
+**A test's setup check that expects an error must check WHICH error.**  This bit (2026-11-30): a test meant to undo
+an impl that failed its coverage check asserted only that some error was reported; the prompt rejects every impl on a
+generic type before checking it ("impl declarations on a generic type are not supported at the prompt"), so the setup
+passed on that error, the test failed later, and its revert check showed nothing.  Match the expected message, and
+before driving a construct through the prompt, check that the prompt accepts it.
+
 **When tests' cases move into another test, check each old case off against the new one.**  This bit (2026-11-14):
 merging two removed tests' cases into one new test dropped a case (`same(a, __c_global(...))`) and a comment from
 another, and the commit message said the cases had all moved; a review found it.
@@ -1281,6 +1287,9 @@ string literals (adjacent literals concatenate), or a `@[]@[]char` table.
 (2026-11-29): a checker helper bound an error's `@[]token.Pos` field to a `*[]token.Pos` local, and the validation
 run's last two steps, bnlint-self and hygiene, failed on it.  Run `scripts/hygiene/lint.sh` on a change that adds
 managed fields before the validation run.
+It bit again (2026-11-30), the next day, in a unit test: `var d *[]@ast.Decl = bn.Decls` (a parsed file's
+declarations, indexed by the test), and bnlint-self and hygiene failed at the end of the run again.  Test code is
+linted too: check each local a new test binds to a field or a call's result.
 
 ### Builder Compatibility Constraint
 
