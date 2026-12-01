@@ -249,6 +249,10 @@ the file listing and the rewrite matched `arm32\.V[A-Z]…`, but every VFP name 
 only the S / D register constants moved, the files that used none were never listed, and lint caught the calls left
 behind.  Take a rename's pattern from the names actually moving (here the `func` names in the new `.bni`), and
 after the rewrite count the old spelling per file with that same pattern, expecting zero.
+A rename's replacement must match the old name whole, not as a substring.  This bit (2026-11-30): renaming the
+type `InterfaceIndex` to `ifaceIndex` with a plain string replace also turned the function `ModuleInterfaceIndex`
+into `ModuleifaceIndex`, and the next link failed on the undefined symbol.  Replace with a bounded regex
+(`(?<![A-Za-z0-9_])Name(?![A-Za-z0-9_])`), and grep the result for the old name inside longer ones.
 
 The same trap applies to the **file types** a grep covers: a `--include='*.bn'` sweep misses Binate source
 embedded in other files.  This has bitten: making `interp.RunFuncTyped` require a prior `Init`, I found the
