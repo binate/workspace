@@ -109,6 +109,8 @@ that is for interoperability, not a statement of rank.
   and the probe's `bnc --emit-llvm` failed with `expected type`.  Run `bnfmt` on a probe before compiling it.
   It bit a third time that day: in a new unit test, a local holding the record of a type `Box` was named `box`,
   beside `crate` and `sizer` for `Crate` and `Sizer`; `bnfmt --check` caught it.  Name it for its role (`boxType`).
+  It bit again (2026-11-30): a checker local holding the found flag of a table's `GetOrPut` was named `present`;
+  `bnfmt -w` on the edited file caught it.  A flag named for what it reports is the usual way in -- check it too.
 
 ### Problem-Solving Approach
 
