@@ -548,6 +548,10 @@ the message with what was checked (`fail(buf.Concat("x64: ", x.ErrorMsg))`).
 `buf.Concat` takes exactly two arguments: read a helper's signature in its `.bni` before building a
 test's message with it.  A four-argument call, written as if it were variadic, failed the check package's
 unit-test build and hygiene's lint (2026-10-31), and cost a validation round.
+A test package's helpers are its own: one package's tests may define `fail` or `emitsExactly` and a
+sibling's not.  It bit (2026-12-03): a new asm/x64/sys test called `fail(...)`, which x64's and avx's tests
+define and sys's do not (they build failures with `buf.Concat`), and the package failed to compile in the
+validation run.  Grep the package's `_test.bn` files for a helper before a new test uses it.
 
 **A conformance test's checks must fit a 32-bit `int` — `int` is 32 bits on arm32.**  This has bitten: a
 test packed seven two-digit values into one `int` (`seen = seen * 100 + v`, 14 digits); it passed on every
