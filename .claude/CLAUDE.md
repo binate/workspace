@@ -1085,6 +1085,11 @@ the package for `^func <name>(` before adding one.  This bit (2026-11-26): a hel
 new program_scope_test.bn in a review round, collided with check_const_bare_test.bn's; the package's tests stopped
 compiling, and a whole validation run, its four revert checks among it, was void.
 
+**A test helper one package's tests have, another's may lack -- grep the package for `func fail(` (or any helper)
+before a new test uses it.**  iropt's and check's tests have `fail`; native/common's return plain strings.  It bit
+twice in one session (2026-12-02/03): new native/common tests called `fail`, and their packages' test builds
+failed with `undefined: fail` after the run had started.
+
 ### Test a Partial Revert IN the Worktree — Never Copy the Source Tree to Scratch
 
 To check that a test covers one piece of a multi-part fix (or to build any variant of the tree), do it in
