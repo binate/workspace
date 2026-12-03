@@ -1626,6 +1626,9 @@ It bit (2026-10-28) in a unit test: a switch test put `case 2` beside a `float64
 that an integer constant converts to a float type.  Binate assigns an integer literal only to an integer type
 whose range holds it (`const.untyped`), so `var g float64 = 2` is an error, and the test failed.  Check a
 literal's assignability in §6.1 before writing it into a test.
+It bit again (2026-12-03): a unit test's program declared `func h2(fn @func(w S) int) R`, naming a function
+type's parameter; a function type lists parameter types alone, and the program failed to parse at the end of a
+validation run.  Parse a new test's embedded program (`bnfmt --check` on a scratch copy) before the run.
 
 ### A Spec Edit Regenerates `spec/rule-ids.txt` in the Same Commit
 
