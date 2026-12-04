@@ -884,6 +884,8 @@ It nearly bit again (2026-11-13) with a shared-doc edit: `python3 edit.py --writ
 the commit would have run.  Chain the edit script bare and let it print its own result.
 It nearly bit again (2026-11-14) as `edit.py --write | tail -1 && git add && …`: `tail` succeeds whatever the
 script returns, and only a second guard on the diff's size stood behind it.  No pipe after the edit script.
+It nearly bit again (2026-12-03), as `file3.py --write | tail -2 && git add && …` filing todo entries: the script
+succeeded, so nothing went wrong, but the chain no longer stopped on its failure.  Print the script's whole output.
 It nearly bit again (2026-12-03): a todo move ran as `book3.py <hash> --write | tail -2 && git add && … && git
 push`, to shorten its output; the script's own numstat check passed, so nothing was lost.  Shorten a script's
 output inside the script, never with a pipe in the chain.
