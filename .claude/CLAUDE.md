@@ -1067,6 +1067,10 @@ It bit again (2026-11-23) in another way: comments rewrapped by splitting into w
 `textwrap`) lost the two spaces after each sentence, in landed files too.  A rewrap keeps a run of spaces as two.
 It bit again (2026-11-24), the next day: two doc edits in the next stage ended mid-line, from an edit script
 written without the newline assertion that note asks for.  Put the assertion in the script's edit helper itself.
+It bit the other way (2026-12-03), twice in one session: a script reflowing a file's header comment ended its
+span at the next declaration's doc comment, so the blank line between them was joined into the paragraph and the
+two comments fused; only reading the diff caught it.  End a reflow's span at the comment's last line, and have
+the script assert the span holds no blank line.
 
 **The same holds for a new function's name: grep the package for `func <name>(` before adding one.**  A second
 definition in the package fails the build, and only the build says so.  This bit (2026-11-12): a helper
