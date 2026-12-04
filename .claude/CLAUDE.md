@@ -272,6 +272,10 @@ caller list keeps the test files.
 It bit again (2026-11-23) with a DIRECTORY filter on a deletion: the "none left" grep after deleting
 `CurrentImportPkg` covered `pkg cmd` and missed a conformance test's comment describing it; a review found
 it.  A check that a deleted name is gone is a sweep too: grep the whole tree.
+It bit again (2026-12-04) on a deletion: removing the pending-constant machinery, the sweep for its uses grepped
+the names I remembered (`PendingConsts`, `VarsStale`, ...) and missed the batch field `PendingReads` and a mark's
+`pending` field, which check_len_head.bn read; the gen1 build failed at the start of the validation run.  Take a
+deletion's pattern from every name the deleted code declares and every field it removes.
 
 **Never cap a sweep's site list with `head`.**  This has bitten: the blank-target sweep for the
 "unresolved identifier" internal error listed IR-gen's `isBlank` sites through `| head -30`, which cut off
