@@ -1286,6 +1286,12 @@ register start has a nonzero size — but the classifier gives a zero-size struc
 native aa64 build of bnc failed.  A guard on the side you are merging is a claim about a case: keep it unless
 you have checked that the case cannot reach you, and put the existing test for that case (here conformance
 1072) into the targeted re-validation of the resolution.
+It bit again (2026-12-07), removing a guard outright: a stack of interface instances being populated made an
+instance that extends one under construction drop that edge as a "cycle".  With the stack gone the edge
+stayed, and the extending instance's method-conflict and `Self` checks then read the half-built parent: a
+conflict was missed and the program miscompiled, found only by review.  A guard that drops something also
+keeps it from everything after: list what then reaches the code past it, not only whether its own check
+still holds without it.
 
 ### An Optimization Keyed on "Nothing Touches X After This Point" Must Account for Loops
 
