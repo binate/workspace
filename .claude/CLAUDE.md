@@ -1155,6 +1155,9 @@ because its source had changed, and a rerun of the "before" side on the current 
 It bit again (2026-11-05): a validation script kept the "before" compiler (the base had not moved) and also its
 IR of cmd/bnc from the previous round; the amend between the rounds had changed cmd/bnc's own check package, so
 every identity check read DIFFERS.  Keeping a "before" binary is fine; its outputs are made again each round.
+It bit again (2026-12-06): a recheck after a review fixup compared a fresh build's IR of cmd/bnc with the parent's
+IR kept from the round before the fixup; the fixup had changed iropt, inside cmd/bnc, so both targets read DIFFERS
+until the parent made its IR again on the current tree.  A fixup to a package in cmd/bnc's cone is a new input.
 Keep a "before" binary only for the base it was built from: when main has moved, it is no longer main's.  This
 bit (2026-11-14): a bnfmt built to validate an earlier formatter commit was reused as main's to compare the next
 change, two formatter commits later; their changes read as the new one's (9 review probes wider) until a build of
