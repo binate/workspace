@@ -294,6 +294,10 @@ grep ran before the edit.
 It bit again (2026-10-18), in a search for tests to update: looking for x86-64 tests that pin `ret` with
 an operand, a `grep … | head` filled its ten lines with aarch64 hits and hid the x86-64 test that expected
 `ret 1` to be rejected; the next unit-test run caught it.  A search for tests a change breaks is a sweep too.
+It bit again (2026-12-07) when taking away a rejection: removing x86-64's "size depends on its values" error,
+I grepped the tests for its message and missed one that checked only that the line was rejected
+(`lineRejected` on `mov rax, offset L2 - L1`); the unit-test run caught it.  Grep for the inputs a rejection
+covers as well as for its text.
 It bit again (2026-11-10), in a check of a reviewer's claim: listing `EliminatePhis`'s callers through
 `| head` cut off the VM's two calls, which nearly put "the VM does not run it" into a todo entry.  A list
 that backs a claim is a sweep too.
