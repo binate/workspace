@@ -116,6 +116,8 @@ that is for interoperability, not a statement of rank.
   showed only on applying.  Print what a draft's check reports: a parse error is not a layout difference.
   It bit again (2026-12-07), the same day, in a drafted test's local holding a generic `Box`'s source, named `box`;
   the draft's printed `bnfmt --check` showed `expected IDENT, got box` before anything was applied.
+  It bit a third time that day: a drafted VM test's local and parameter holding the test's Box were named
+  `box`; the draft's printed `bnfmt -w` showed `expected IDENT, got box` before anything was applied.
 
 ### Problem-Solving Approach
 
