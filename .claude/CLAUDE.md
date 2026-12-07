@@ -114,6 +114,8 @@ that is for interoperability, not a statement of rank.
   It bit again (2026-12-07): a drafted test's local holding a generic `Box`'s source was named `box`.  The draft's
   `bnfmt --check` ran with its output thrown away and printed "NOT FORMATTED", read as layout; the parse error
   showed only on applying.  Print what a draft's check reports: a parse error is not a layout difference.
+  It bit again (2026-12-07), the same day, in a drafted test's local holding a generic `Box`'s source, named `box`;
+  the draft's printed `bnfmt --check` showed `expected IDENT, got box` before anything was applied.
 
 ### Problem-Solving Approach
 
