@@ -111,6 +111,9 @@ that is for interoperability, not a statement of rank.
   beside `crate` and `sizer` for `Crate` and `Sizer`; `bnfmt --check` caught it.  Name it for its role (`boxType`).
   It bit again (2026-11-30): a checker local holding the found flag of a table's `GetOrPut` was named `present`;
   `bnfmt -w` on the edited file caught it.  A flag named for what it reports is the usual way in -- check it too.
+  It bit again (2026-12-07): a drafted test's local holding a generic `Box`'s source was named `box`.  The draft's
+  `bnfmt --check` ran with its output thrown away and printed "NOT FORMATTED", read as layout; the parse error
+  showed only on applying.  Print what a draft's check reports: a parse error is not a layout difference.
 
 ### Problem-Solving Approach
 
