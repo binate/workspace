@@ -641,6 +641,9 @@ It bit a tenth time (2026-11-22): a test edit's old text occurred twice (another
 assertion failed, and both the `commit --amend` on the next line and a validation run sent in the same message went
 ahead -- the run checked the unedited test and had to be stopped.  Count an anchor (`grep -c`) before writing the
 script, and send the commit and the run only after reading that the edit applied.
+It bit again (2026-12-07), mid-rebase: a heredoc fixing a stopped commit's message failed its width check,
+and the `commit --amend -F` and `rebase --continue` on the line after it rewrote the commit with the old
+message; a second reword fixed it.  A rebase stop is no exception: amend and continue in the next call.
 
 **A command meant to LOOK must contain nothing that DELETES.**  This has bitten: a line written to list my
 saved branches (`git branch --list …`) also carried a `git branch -D <saved-draft-branch>` — the deletion
