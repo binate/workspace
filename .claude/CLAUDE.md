@@ -298,6 +298,12 @@ It bit again (2026-12-07) when taking away a rejection: removing x86-64's "size 
 I grepped the tests for its message and missed one that checked only that the line was rejected
 (`lineRejected` on `mov rax, offset L2 - L1`); the unit-test run caught it.  Grep for the inputs a rejection
 covers as well as for its text.
+It bit again (2026-12-07) changing a diagnostic's text: making a method missing on an interface value
+"undefined: <name>" (binate `b0b623fd4`) broke conformance 483_any_no_method_call, whose `.error` is the
+one regex `cannot` and whose name has no `err_`, so neither a grep of the `.error` files for the old message
+nor a name-filtered run found it, and main went red.  A `.error` line is a regex matched against the output:
+find the tests a changed message breaks by matching every `.error` line AGAINST the old message (`grep -E -f
+<the .error file>` on it), and run each test that matches.
 It bit again (2026-11-10), in a check of a reviewer's claim: listing `EliminatePhis`'s callers through
 `| head` cut off the VM's two calls, which nearly put "the VM does not run it" into a todo entry.  A list
 that backs a claim is a sweep too.
