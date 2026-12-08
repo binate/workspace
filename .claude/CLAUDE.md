@@ -632,6 +632,9 @@ for a local WIP commit; the script's assertion failed (an anchor missed its line
 with only the new file.  A local commit is no exception: the commit goes in the next tool call.
 It bit a sixth time (2026-11-07): an edit script wrote its first file, then stopped on an edit of the second
 whose text bnfmt had re-wrapped.  Collect every file's edits in memory, assert them all, then write them all.
+It bit again (2026-12-07), in an inline fix of a source file and its test: the script wrote the source, then its
+assertion on the test's line failed -- bnfmt had wrapped that line -- and the edit stood half applied.  The
+multi-file edit scripts of that day asserted first; a two-file quick fix needs it as much.
 It bit again (2026-11-30) at the write itself: a script making two new packages wrote ten files, then failed to
 open `x64/atomic/atomic.bn` (its directory did not exist yet), and the ten had to be restored from HEAD.  Create
 each new directory before the first write, and have the dry run check that every file's directory exists or is
