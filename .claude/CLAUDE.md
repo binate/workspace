@@ -747,6 +747,11 @@ stopped parsing; it was caught only by the post-resolution unit-test run.  After
 resolution, diff the file's leading part against the other side's version
 (`diff <(git show <other>:<file>) <(head -n N <file>)`) and build or test the package
 before continuing — a conflict resolution is new code, and it needs the same checks.
+Two sides that each add a case to one test script can also pick the same name for what the case
+writes.  This bit (2026-12-08): an e2e script's new narrow-argument case and upstream's new wide-call
+case both wrote `$TMP/prog7.bn`; the rebase merged them, and the later program overwrote the earlier,
+so the wide-call case ran the narrow one's program and failed.  After such a merge, list the files,
+test names and numbers each side's cases write, and run the script.
 
 ### Don't Leave Backup Branches Behind
 
