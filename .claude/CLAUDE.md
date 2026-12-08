@@ -549,6 +549,12 @@ deferred call, decided by a pre-pass that runs before the function's locals exis
 and only the next validation run caught it.  Run every new test on the fixed build before committing
 it, and isolate per-path variants the same way in both directions.
 
+**Revert-check each site a fix changes, not only the fix as a whole.**  A changed site that no test fails
+without is untested or does nothing.  This bit (2026-12-08): a cascade fix changed a dozen guards, and its
+message listed `len`'s constant value among them; a landing rebase moved that function, and the ported line's
+revert check passed -- the function strips a type's wrappers and tests for the error type a few lines later, so
+the change had never done anything.  Revert each changed guard alone before the message claims it.
+
 **A test's setup check that expects an error must check WHICH error.**  This bit (2026-11-30): a test meant to undo
 an impl that failed its coverage check asserted only that some error was reported; the prompt rejects every impl on a
 generic type before checking it ("impl declarations on a generic type are not supported at the prompt"), so the setup
