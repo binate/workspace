@@ -298,6 +298,9 @@ It bit again (2026-12-07) when taking away a rejection: removing x86-64's "size 
 I grepped the tests for its message and missed one that checked only that the line was rejected
 (`lineRejected` on `mov rax, offset L2 - L1`); the unit-test run caught it.  Grep for the inputs a rejection
 covers as well as for its text.
+It bit again the same day: making x86-64's `@PLT` / `@GOT` memory operands valid, I grepped the tests
+for neither, and two that rejected `[rax + x@PLT]` and `x@PLT[rbx]` failed in the unit-test run.  The
+inputs are the construct itself (`@PLT`): grep for it in the tests before the change goes in.
 It bit again (2026-12-07) changing a diagnostic's text: making a method missing on an interface value
 "undefined: <name>" (binate `b0b623fd4`) broke conformance 483_any_no_method_call, whose `.error` is the
 one regex `cannot` and whose name has no `err_`, so neither a grep of the `.error` files for the old message
