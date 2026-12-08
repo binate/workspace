@@ -1547,6 +1547,11 @@ It bit again (2026-11-14): the option text for x86-64 `@GOTPCREL` operands said 
 clang does, and the user chose it; the user had decided on 2026-10-14 (AArch64's GOT forms) to keep rejecting GOT
 addends, and the conflict surfaced only while implementing.  An option's details are claims too: grep the todo and
 plan files for each one (here `GOT.*addend`) before putting it in a question.
+It bit again (2026-12-07) as code, in a self-drive batch: a todo entry's "Fix: match clang" (reject a `.fill`
+value read from a later label, a difference across an alignment) was written, validated and sent for review before
+plan-aa64-asm-symbols.md decision (a) "Anywhere" (2026-10-05: label differences a superset of clang) turned up,
+and the commit was archived.  An entry's stated fix is a claim too: before a fix's first line, grep the plan docs'
+"Decided" lines and the done log for its area.
 
 **A bug with an obvious fix is OPEN, not NEEDS DECISION.**  NEEDS DECISION is for a real choice the user owns (a
 design alternative, a scope or a language question).  This bit (2026-11-02): three pre-existing target-setup bugs
