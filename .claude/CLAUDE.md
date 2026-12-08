@@ -283,6 +283,9 @@ It bit again (2026-12-04) on a deletion: removing the pending-constant machinery
 the names I remembered (`PendingConsts`, `VarsStale`, ...) and missed the batch field `PendingReads` and a mark's
 `pending` field, which check_len_head.bn read; the gen1 build failed at the start of the validation run.  Take a
 deletion's pattern from every name the deleted code declares and every field it removes.
+It bit again (2026-12-07) with no caller grep at all: giving `appendParentKeys` a new parameter, I grepped the
+package for the new helpers' names, not for the changed function's callers; two unit tests called it, and the
+validation run stopped at its first build.  A changed signature gets its own whole-tree caller grep.
 
 **Never cap a sweep's site list with `head`.**  This has bitten: the blank-target sweep for the
 "unresolved identifier" internal error listed IR-gen's `isBlank` sites through `| head -30`, which cut off
