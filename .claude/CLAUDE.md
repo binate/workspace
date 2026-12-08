@@ -1417,6 +1417,8 @@ pre-existing false cycle, and the test failed in both modes.  A test written sin
 It bit again (2026-12-07): a fix drafted in the scratchpad compared a managed-slice with `nil` (`met != nil`); its
 `bnfmt --check` passed, the validation run started at once, and every build in it failed on `mismatched types`.
 A draft applied from the scratchpad is an edit since the last build: compile its package before the run.
+It bit again the same day: an edit script dropped a file's `strings` imports with the calls into a helper but
+not the helper, which still used them, and every build in the run failed.  Every time, not only the first.
 
 **Do not select a field straight off a `bit_cast` (`bit_cast(@T, p).f`) in BUILDER-compiled code — bind it to a
 local first (`var d @T = bit_cast(@T, p)`, then `d.f`), the tree's idiom.**  A BUILDER older than binate `ab2e981a`
