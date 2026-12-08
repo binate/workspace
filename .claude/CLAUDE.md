@@ -659,6 +659,10 @@ script, and send the commit and the run only after reading that the edit applied
 It bit again (2026-12-07), mid-rebase: a heredoc fixing a stopped commit's message failed its width check,
 and the `commit --amend -F` and `rebase --continue` on the line after it rewrote the commit with the old
 message; a second reword fixed it.  A rebase stop is no exception: amend and continue in the next call.
+It bit again (2026-12-08): an inline heredoc regenerating a test stopped on its first statement (an `exec` of
+another script's header had rebound its path), and the `bnfmt --check && git add && git commit` on the line after
+it committed a fixup without the test.  A local fixup is no exception: the edit is a script file, the commit the
+next call.
 
 **A command meant to LOOK must contain nothing that DELETES.**  This has bitten: a line written to list my
 saved branches (`git branch --list …`) also carried a `git branch -D <saved-draft-branch>` — the deletion
