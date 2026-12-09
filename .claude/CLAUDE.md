@@ -704,6 +704,12 @@ that a step's output is what it should be before the next step uses it.
 python script fed through `<<EOF` (to interpolate `$S`) held commit-message text with `` `var panic =
 say` `` in it, so the shell ran macOS `say` (text-to-speech, reading stdin) and the tool call hung until it was
 stopped.  Hard-code paths in the script, or pass them as arguments, and quote the delimiter.
+A heredoc ends at the first line equal to its delimiter, wherever it is -- a script whose own text
+writes a shell heredoc ends the outer one at its first `EOF` line.  This nearly bit (2026-12-08): a
+`python3 - <<'EOF'` edit script inserting `cat > ... <<'EOF'` blocks into an e2e script ended at
+the inner `EOF`; zsh then hit a parse error in the rest, so no line ran as a command (they would
+have written files under an unset `$TMP`).  Write such a script with the Write tool and run the
+file, or give the outer heredoc a delimiter its text cannot hold.
 
 **Text one script splices into another script's string literal loses a level of escaping at each non-raw
 string it passes through.**  This bit (2026-11-22): a unit test's `\\n` went through an inline python patch of an
