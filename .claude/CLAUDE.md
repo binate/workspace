@@ -1467,6 +1467,9 @@ It bit again (2026-12-07): a fix drafted in the scratchpad compared a managed-sl
 A draft applied from the scratchpad is an edit since the last build: compile its package before the run.
 It bit again the same day: an edit script dropped a file's `strings` imports with the calls into a helper but
 not the helper, which still used them, and every build in the run failed.  Every time, not only the first.
+It bit again (2026-12-08): a drafted os test bound `err.Error()` (a `@[]readonly char`) to a `@[]char` local; the
+draft's dry run parsed it (`bnfmt --check`), which checks no types, and the run's tests, revert check and lint all
+failed on it.  A dry run's parse is not a compile: build the test's package before the run, or stop the run there.
 
 **Do not select a field straight off a `bit_cast` (`bit_cast(@T, p).f`) in BUILDER-compiled code — bind it to a
 local first (`var d @T = bit_cast(@T, p)`, then `d.f`), the tree's idiom.**  A BUILDER older than binate `ab2e981a`
