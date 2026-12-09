@@ -1305,6 +1305,10 @@ It bit an eighteenth time (2026-11-23): with a unit-test run of two packages goi
 tests for a third package wrote its files straight into the worktree.  The run did not build that package, so its
 results held -- by luck.  A script that writes test files is an edit: point it at the scratchpad until the run
 reports.
+It bit a nineteenth time (2026-12-08): a validation run's first step (an e2e script) failed one case; a probe
+reproducing it sourced the worktree's library, and once it showed the cause the fix went into that library while the
+run's later steps (the same e2e in Docker, a conformance run, hygiene) were still to read it.  A failing step is not
+the run's end: before fixing what it shows, stop the run, or draft the fix in a copy.
 It bit the other way (2026-12-08): a compiler for a review's probes was built from the worktree while a validation
 script was in its revert step, which takes the fix's block out of a file and restores it later, so the build may
 have read the reverted file and the review was told to probe with it.  A run's script edits the tree too: build
