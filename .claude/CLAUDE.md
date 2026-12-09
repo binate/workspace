@@ -571,6 +571,11 @@ to report `undefined: B` -- a reviewer's suggestion, put into the test unchecked
 run: at the prompt a declaration naming an unbound name parks as a forward reference and reports nothing.  Check
 that a name is unbound there with `pendingMissing`, and check a reviewer's claim about the prompt before a test
 relies on it.
+It bit again (2026-12-09): a review compared a change with the release (bnc-0.0.17) and credited it with a variable
+form that now compiled and with a frame's undo that a new test would catch.  Both went into tests and the commit
+message, and the revert check passed with the change taken out: main had already fixed the variable form, and a
+later pass reported the test's error anyway.  A difference from the release is not the change's own -- revert-check
+a reviewer's claim against the change's parent before a test or a message relies on it.
 
 **When tests' cases move into another test, check each old case off against the new one.**  This bit (2026-11-14):
 merging two removed tests' cases into one new test dropped a case (`same(a, __c_global(...))`) and a comment from
