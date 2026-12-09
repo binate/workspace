@@ -564,6 +564,11 @@ an impl that failed its coverage check asserted only that some error was reporte
 generic type before checking it ("impl declarations on a generic type are not supported at the prompt"), so the setup
 passed on that error, the test failed later, and its revert check showed nothing.  Match the expected message, and
 before driving a construct through the prompt, check that the prompt accepts it.
+It bit the other way (2026-12-08): a test expected `var x int = B`, typed after a rejected const group was undone,
+to report `undefined: B` -- a reviewer's suggestion, put into the test unchecked -- and failed in the validation
+run: at the prompt a declaration naming an unbound name parks as a forward reference and reports nothing.  Check
+that a name is unbound there with `pendingMissing`, and check a reviewer's claim about the prompt before a test
+relies on it.
 
 **When tests' cases move into another test, check each old case off against the new one.**  This bit (2026-11-14):
 merging two removed tests' cases into one new test dropped a case (`same(a, __c_global(...))`) and a comment from
