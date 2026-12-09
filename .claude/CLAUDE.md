@@ -118,6 +118,10 @@ that is for interoperability, not a statement of rank.
   the draft's printed `bnfmt --check` showed `expected IDENT, got box` before anything was applied.
   It bit a third time that day: a drafted VM test's local and parameter holding the test's Box were named
   `box`; the draft's printed `bnfmt -w` showed `expected IDENT, got box` before anything was applied.
+  It bit again (2026-12-08): a drafted unit test's local holding a generic `Box`'s source was named `box`,
+  and the apply script's dry run checked only line widths, so the file was written; the `bnfmt -w` after it
+  failed on `expected IDENT, got box`.  An apply script's dry run parses its new test text (`bnfmt --check`
+  on a scratch copy), not only measures it.
 
 ### Problem-Solving Approach
 
