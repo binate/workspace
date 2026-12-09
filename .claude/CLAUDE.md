@@ -560,6 +560,11 @@ without is untested or does nothing.  This bit (2026-12-08): a cascade fix chang
 message listed `len`'s constant value among them; a landing rebase moved that function, and the ported line's
 revert check passed -- the function strips a type's wrappers and tests for the error type a few lines later, so
 the change had never done anything.  Revert each changed guard alone before the message claims it.
+It bit again (2026-12-09) in a landing rebase's conflict resolution: a new `.bni` test of an error naming an
+instance took its program from the `.bn` twin's test, whose generic's signature reads no constant, so the
+generic was defined before the `len` head was read and the changed path never ran; the revert check passed.
+A test of a path taken only in one state (a generic not defined yet) builds that state: see the path run (a
+breakpoint, a probe) before a test or a message relies on it.
 
 **A test's setup check that expects an error must check WHICH error.**  This bit (2026-11-30): a test meant to undo
 an impl that failed its coverage check asserted only that some error was reported; the prompt rejects every impl on a
