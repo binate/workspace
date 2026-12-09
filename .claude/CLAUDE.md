@@ -1100,6 +1100,13 @@ times on 2026-11-22 (a timing loop that timed nothing, two conformance subsets t
 in an `sh` script (or write `${=T}`), and read the run's passed count against the length of the list.
 
 **Never wait on a process with `pgrep -f <pattern>` (or kill with `pkill -f`) from a shell whose own command line contains that pattern** — the pattern matches the waiting shell itself, so `while pgrep -f "x"; do sleep 2; done` never exits (and `pkill -f` kills your own shell). This has bitten during a time-boxed landing: a `while pgrep -f "hygiene/run.sh"` wait loop spun for 10+ minutes after hygiene had already finished, blowing the landing time limit. Wait on a specific PID (`wait $pid` for a child, or `kill -0 $pid`), or poll for the job's output file instead. It recurred with `pkill -f 'level.py 3000'`, issued to stop a simulation before restarting it: the pattern matched the issuing shell, which died before running the edit queued after it. So when starting a background job you may need to stop, save `$!` to a pid file and later `kill` that PID.
+**Kill only processes you have traced to your own run -- other sessions run the same commands on this machine.**
+A `ps | grep conformance/run.sh` (or `pgrep -f`) lists every session's runs alike.  This bit (2026-12-08): after
+TaskStop of a validation run, three `conformance/run.sh` processes were still listed; I killed them, then their
+parent shell, and they were work-6's validation (`/private/tmp/claude-501/s/<other session>/scratchpad/v8/va.sh`,
+on temp-binate-6), not mine -- mine had already stopped.  Before killing, read each process's parent chain
+(`ps -o pid,ppid,command`) up to a script in YOUR scratchpad or a PID you saved, and its working tree in its
+arguments; a process whose chain you cannot trace to your own run is left alone.
 
 **Format with the CHECK_TOOLS `bnfmt`, never the BUILDER's** — `~/.cache/binate/builders/<CHECK_TOOLS_VERSION>/linux-x64/bundle/bin/bnfmt` (the one `scripts/hygiene/bnfmt-format.sh` uses). The BUILDER bundle's `bnfmt` can lag known formatter fixes: bnc-0.0.16's `bnfmt -w` silently DELETES `defer f(x)` statements. This has bitten: a tree-wide rename was reformatted with the BUILDER `bnfmt` and dropped a `defer os.RemoveAll(dir)` from a test — caught only because lint then flagged `os` as an unused import.
 
