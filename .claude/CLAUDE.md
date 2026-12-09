@@ -122,6 +122,8 @@ that is for interoperability, not a statement of rank.
   and the apply script's dry run checked only line widths, so the file was written; the `bnfmt -w` after it
   failed on `expected IDENT, got box`.  An apply script's dry run parses its new test text (`bnfmt --check`
   on a scratch copy), not only measures it.
+  It bit again the same day: a drafted test's local holding a generic `Box`'s declarations was named `box`;
+  the dry run's `bnfmt --check` on the draft showed `expected IDENT, got box` before anything was written.
 
 ### Problem-Solving Approach
 
@@ -590,6 +592,9 @@ the message with what was checked (`fail(buf.Concat("x64: ", x.ErrorMsg))`).
 `buf.Concat` takes exactly two arguments: read a helper's signature in its `.bni` before building a
 test's message with it.  A four-argument call, written as if it were variadic, failed the check package's
 unit-test build and hygiene's lint (2026-10-31), and cost a validation round.
+The same holds for a struct's fields: a checker helper peeling a pointer type expression read `te.Elem`,
+and `ast.TypeExpr` holds the inner type in `Base`; the gen1 build failed on `undefined: Elem` (2026-12-08).
+Read the struct in its `.bni` before using a field you have not used before.
 A test package's helpers are its own: one package's tests may define `fail` or `emitsExactly` and a
 sibling's not.  It bit (2026-12-03): a new asm/x64/sys test called `fail(...)`, which x64's and avx's tests
 define and sys's do not (they build failures with `buf.Concat`), and the package failed to compile in the
