@@ -1193,6 +1193,10 @@ validation run.  Give each new `.bn` its `_test.bn` when you create it.
 hygiene's lint does.**  This bit (2026-11-27): deleting `requireRegisteredIface` left gen_checker_type.bn's
 `iriface` import unused, and the validation run's last step, hygiene, failed on it.  After deleting code, check the
 edited files' imports (each import's last segment used as `name.` somewhere) before the validation run.
+It bit the other way (2026-12-11): moving declarations into a new package, a script added its import to each file
+naming a moved declaration -- comments included -- so three files whose only mention was a comment imported it
+unused, and lint found it at the end of the validation.  A script that adds an import counts code uses only (the
+text before `//`), as one that removes it does.
 
 **A helper added to a `_test.bn` shares its package's namespace with every other test file's helpers** -- grep
 the package for `^func <name>(` before adding one.  This bit (2026-11-26): a helper `onlyErrorAt`, added to check's
