@@ -1598,6 +1598,10 @@ too).  Before calling a tool's output a bug, grep its tests for the construct (`
 It bit again (2026-11-20): I filed "an empty import group that ends the section gets a blank line above its
 comments" as a bug; a plain comment after the last import gets the same, and a test pins it.  Before filing
 behavior in one construct as a bug, run the nearest plain construct in the same spot through the tool.
+It bit again (2026-12-10): asking whether to add an expected-fail test for a bug in every mode, I said it would need
+markers in about 13 modes and would go stale, as a reason against it; conformance/run.sh takes one `.xfail.all` for
+a test failing in every mode, and the last expected-fail test on main had used it.  Read the runner's help before
+saying what a test costs.
 
 **Before recommending an option, look for a decision the user already made on the same question.**  This has
 bitten (2026-10-30): asked whether uses in a new generic instance's body should make a parked REPL declaration wait,
