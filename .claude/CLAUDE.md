@@ -975,6 +975,8 @@ succeeded, so nothing went wrong, but the chain no longer stopped on its failure
 It nearly bit again (2026-12-03): a todo move ran as `book3.py <hash> --write | tail -2 && git add && … && git
 push`, to shorten its output; the script's own numstat check passed, so nothing was lost.  Shorten a script's
 output inside the script, never with a pipe in the chain.
+It nearly bit again (2026-12-11): a todo filing ran as `file7.py --write | tail -1 && git add && ... && git push`;
+the script succeeded.  Write the chain with the script bare, every time.
 
 **When GitHub has been unreachable, confirm it answers right before the cherry-pick (`git -C
 ~/binate/binate ls-remote origin HEAD`), and if the push still fails after the cherry-pick, retry the push at
