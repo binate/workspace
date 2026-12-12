@@ -522,6 +522,10 @@ alias's instance at a `len` head, and I fixed it in the same commit (`genericTyp
 search of the todo file, where temp-5 had claimed that bug that morning and committed the same line; only the
 validation run's two expected-fail tests for it showed the overlap.  A finding in my own change is a bug like any
 other: grep the todo file for its area before the fix's first line.
+It bit a seventh time (2026-12-12): a review's IR-gen panic in my own unlanded change was traced and its fix written
+and under test before any search; an unclaimed MAJOR entry filed from a review of the same batch the day before had
+the same root cause (an instance formed over a stand-in type parameter, kept), and turned up only while filing an
+unrelated note.  Trace the cause, then grep the todo for the cause's words, then claim, then write the fix.
 
 The discipline (mirrors the "claim to avoid assignment conflicts" note the user gives per-task): the instant a task becomes yours, (1) edit its todo entry to in-progress with a claim marker, (2) `git -C explorations commit` + `push` that edit immediately (per the shared-checkout rule), THEN (3) start the work. Do not batch the claim with the fix; the claim must be visible to other sessions before you sink time into code. "Fix X" / "go ahead" / "take that on" all mean claim-then-fix, not fix-then-maybe-update-status.
 
@@ -1088,6 +1092,9 @@ It bit again (2026-10-19) in an agent prompt: a review agent was launched in the
 Never start an agent about a commit in the same batch that creates or rewrites it: read the hash first.
 The same holds for a spec section number: "spec §14.2 stmt.switch.tag" went into a pushed docs commit
 message (2026-10-28) for a rule in §14.10.  Copy the number from the file's headings (`grep -n '^#' <file>`).
+It bit again (2026-12-12) in a command: after a context summary, a hash recalled from the summary's prose
+(`5f9c4b09f`, which exists nowhere) went into a `git show`; the command failed, so nothing came of it.  A hash in a
+summary is as unchecked as one in memory: list the range with `git log --oneline` and copy from that.
 
 ### After Rebasing Onto a Rework of the Mechanism Your Change Relies On, Check Its Guarantee Directly
 
