@@ -547,6 +547,10 @@ entry and later fixed it, while an entry claimed by another session eleven days 
 addresses the wrong location … `[base+idx*scale+disp]` misparsed") already listed it and most of what the fix
 covered.  `grep -n 'emitModRM\|x64.*parser\|<function>' claude-todo.md` first; extend or reference an
 existing entry (and check its claim) instead of opening a duplicate.
+It bit again (2026-12-11): a `len` head's false cycle (`[sizeof(T)]U` taking one type argument's layout) was filed
+as a new entry while another session's in-progress entry covered the same program; the only search made was for the
+function names the trace showed.  Grep for the symptom's words too (here `layout`, `false cycle`) and read each
+hit's first paragraph before filing.
 
 **A regression test must be seen to PASS with the fix, not only to fail without it.**  This has bitten:
 a conformance test for three code paths was run against the pre-fix build (all three failed, as
