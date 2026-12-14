@@ -669,6 +669,9 @@ It nearly bit again (2026-11-28): a fix to a todo-filing script and the run of t
 and push, went in one message; the fix happened to finish first.  An edit to a script and its run are two messages.
 It nearly bit again (2026-12-03): a script correcting a commit message and the `git commit -F` reading that message
 went in one message; the correction happened to land first.  A commit reads its message file: send it after.
+It bit (2026-12-14): a Write of a squash's message file and the `reset --soft && commit -F` went in one message;
+the Write was refused (the file had changed since it was last read), and the squash took the old message.  A
+second amend fixed it.
 It nearly bit again (2026-12-03) as a race: a script appending tests to a file and a script rewriting that
 file's expected outputs were sent in one message; each reads the whole file and writes it back, so the later
 write could have dropped the other's edit (the append happened to finish first).  Two scripts that write one
