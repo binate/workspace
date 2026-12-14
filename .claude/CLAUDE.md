@@ -993,6 +993,8 @@ push`, to shorten its output; the script's own numstat check passed, so nothing 
 output inside the script, never with a pipe in the chain.
 It nearly bit again (2026-12-11): a todo filing ran as `file7.py --write | tail -1 && git add && ... && git push`;
 the script succeeded.  Write the chain with the script bare, every time.
+It nearly bit again (2026-12-14): `file8.py --write | tail -1 && git add && ... && git push`, three days after
+that note; the script succeeded.  Read a chain for `|` between the script and the `&&` before sending it.
 
 **When GitHub has been unreachable, confirm it answers right before the cherry-pick (`git -C
 ~/binate/binate ls-remote origin HEAD`), and if the push still fails after the cherry-pick, retry the push at
