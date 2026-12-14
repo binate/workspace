@@ -1517,6 +1517,9 @@ It bit again (2026-12-14), in a review round: `if wp == nil` on a managed-slice 
 and the validation run started at once; its bnc build failed, and its probes ran an old bnc left at the same output
 path, whose results read as passing.  Compile the package before the run, and have a run that builds a compiler
 remove the output path first and stop when the build fails.
+It bit again the same day: a test reworked to report every failing case passed `fails.String()` (a `@[]readonly
+char`) to `fail`, which takes a `@[]char`, and the revert-check run started with it uncompiled; every build in the
+run failed.  After the last edit to a test, compile its package before starting the run -- every time.
 
 **Do not select a field straight off a `bit_cast` (`bit_cast(@T, p).f`) in BUILDER-compiled code — bind it to a
 local first (`var d @T = bit_cast(@T, p)`, then `d.f`), the tree's idiom.**  A BUILDER older than binate `ab2e981a`
