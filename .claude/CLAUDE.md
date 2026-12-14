@@ -1513,6 +1513,10 @@ not the helper, which still used them, and every build in the run failed.  Every
 It bit again (2026-12-08): a drafted os test bound `err.Error()` (a `@[]readonly char`) to a `@[]char` local; the
 draft's dry run parsed it (`bnfmt --check`), which checks no types, and the run's tests, revert check and lint all
 failed on it.  A dry run's parse is not a compile: build the test's package before the run, or stop the run there.
+It bit again (2026-12-14), in a review round: `if wp == nil` on a managed-slice local went into the worktree by script,
+and the validation run started at once; its bnc build failed, and its probes ran an old bnc left at the same output
+path, whose results read as passing.  Compile the package before the run, and have a run that builds a compiler
+remove the output path first and stop when the build fails.
 
 **Do not select a field straight off a `bit_cast` (`bit_cast(@T, p).f`) in BUILDER-compiled code — bind it to a
 local first (`var d @T = bit_cast(@T, p)`, then `d.f`), the tree's idiom.**  A BUILDER older than binate `ab2e981a`
