@@ -1000,6 +1000,9 @@ that note; the script succeeded.  Read a chain for `|` between the script and th
 It nearly bit again (2026-12-15), twice in one session: a todo script as `back2.py --write | tail -1 && git add
 && ... && git push`, and a worktree edit as `apply3.py --write | tail -1 ; bnfmt -w ... && git commit`; both
 scripts succeeded.  The script prints its own last line: drop the pipe, never the script's output check.
+It bit (2026-12-16): a todo filing ran as `file32.py --write | tail -1 ; git diff --numstat`, the commit not in
+the command at all, and the claim sat written and uncommitted in the shared checkout for half a minute.  The
+chain is `script --write && git add && git commit && git push`, in that one command, every time.
 
 **When GitHub has been unreachable, confirm it answers right before the cherry-pick (`git -C
 ~/binate/binate ls-remote origin HEAD`), and if the push still fails after the cherry-pick, retry the push at
