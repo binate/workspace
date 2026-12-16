@@ -995,6 +995,9 @@ It nearly bit again (2026-12-11): a todo filing ran as `file7.py --write | tail 
 the script succeeded.  Write the chain with the script bare, every time.
 It nearly bit again (2026-12-14): `file8.py --write | tail -1 && git add && ... && git push`, three days after
 that note; the script succeeded.  Read a chain for `|` between the script and the `&&` before sending it.
+It nearly bit again (2026-12-15), twice in one session: a todo script as `back2.py --write | tail -1 && git add
+&& ... && git push`, and a worktree edit as `apply3.py --write | tail -1 ; bnfmt -w ... && git commit`; both
+scripts succeeded.  The script prints its own last line: drop the pipe, never the script's output check.
 
 **When GitHub has been unreachable, confirm it answers right before the cherry-pick (`git -C
 ~/binate/binate ls-remote origin HEAD`), and if the push still fails after the cherry-pick, retry the push at
