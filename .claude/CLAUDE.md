@@ -1407,6 +1407,14 @@ stayed, and the extending instance's method-conflict and `Self` checks then read
 conflict was missed and the program miscompiled, found only by review.  A guard that drops something also
 keeps it from everything after: list what then reaches the code past it, not only whether its own check
 still holds without it.
+It bit again (2026-12-16) as a report made quiet: a method missing from an interface whose extension clause left a
+parent out became the error type with nothing reported, on the claim that a left-out parent's error is always
+reported elsewhere.  I checked that claim against `expansionBlocked` alone; `reportCheckError` drops a report made
+while the innermost layout frame is blocked, and a parent whose resolution waits there (an alias not bound yet) is
+left out with no error at all, so a `.bni` with a genuinely missing method compiled clean.  Two adversarial reviews
+missed it; an existing unit test caught it in the validation run.  Before making a report quiet because another
+error stands for it, follow that error through `reportCheckError`'s drops (a blocked frame, an absorbed duplicate, a
+held report), not only to the function that makes it.
 
 ### An Optimization Keyed on "Nothing Touches X After This Point" Must Account for Loops
 
