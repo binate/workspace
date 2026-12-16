@@ -888,6 +888,8 @@ run.  When a command line does setup (formatting, an edit) and then starts a run
 call, the run in its own call with run_in_background.
 It bit again (2026-12-07): a call that patched a validation script's timing lines ended `./val13b.sh > /dev/null
 2>&1 &`; the run had to be found by its PID (and its unit-test child's) and stopped, and started again.
+It bit again (2026-12-15): a call that patched a validation script by inline python ended with `val.sh > val2.out
+2>&1 &`; the run was found by its PID and stopped four seconds in.  A call that edits a script ends with the edit.
 
 **Land THROUGH local main — never push to origin from a worktree.** The local main checkout (`~/binate/binate`) is the source of truth for `main`; landing means cherry-pick the worktree commit onto local main, then `git push` *from local main*. Do NOT `git -C <worktree> push origin HEAD:main` — that advances `origin/main` while leaving local main stale, desyncing the checkout other workers rely on (it only "works" if someone else happens to pull it forward, which is luck, not correctness). The push must originate from local main so local main and origin stay in lockstep.
 
