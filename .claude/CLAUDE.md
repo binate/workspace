@@ -1830,6 +1830,10 @@ literal's assignability in §6.1 before writing it into a test.
 It bit again (2026-12-03): a unit test's program declared `func h2(fn @func(w S) int) R`, naming a function
 type's parameter; a function type lists parameter types alone, and the program failed to parse at the end of a
 validation run.  Parse a new test's embedded program (`bnfmt --check` on a scratch copy) before the run.
+It bit again (2026-12-17): a new test assembled its programs with `buf.Concat` from pieces, one ending in the `)`
+the next piece wrote again; the dry run's `bnfmt --check` of the test file parsed only the pieces, and a full-suite
+run and eight revert checks stopped at the test's "does not parse" panic.  A program a test assembles is checked
+assembled: the dry run builds each one as the test does and parses it.
 
 ### A Spec Edit Regenerates `spec/rule-ids.txt` in the Same Commit
 
