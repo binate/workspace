@@ -582,6 +582,10 @@ It bit the other way (2026-12-16): a revert check ran a hand-picked list of test
 retry of a method copy that waited, and I dropped the retry as untested; three of the package's own tests and
 four conformance tests failed without it in the next full run.  A site is untested only when the whole
 package's tests pass without it: a revert check that decides a site's fate runs the package's full suite.
+It bit again the same day: a by-name-walk flag keeping an instance behind a pointer from reading its type
+arguments' layouts ahead read NOT CAUGHT against the change's own tests and was deleted; 27 checker tests and
+8 conformance tests failed at the batch's validation.  Probes run to back such a removal are no better: all of
+mine declared the type argument before the instance, the one order in which nothing goes wrong.
 
 **A test's setup check that expects an error must check WHICH error.**  This bit (2026-11-30): a test meant to undo
 an impl that failed its coverage check asserted only that some error was reported; the prompt rejects every impl on a
