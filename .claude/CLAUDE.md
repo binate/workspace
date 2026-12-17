@@ -1468,6 +1468,9 @@ and the view dangles.  This bit (2026-10-31): a test's table of `.bni` sources b
 `buf.Concat`; the parser read freed memory and failed with `test.bni:2:1: expected declaration` in the compiled lane
 and otherwise in the VM lane, which read as a checker bug -- and the next edit to the same test did it again.  Use
 string literals (adjacent literals concatenate), or a `@[]@[]char` table.
+It bit again (2026-12-16): a new test's table of early and plain programs held one `buf.Concat` among its
+literals, and the test failed with NUL bytes and "undefined: X" in its message -- not a checker bug.  A table
+that holds one built string is a `@[]@[]char` table, every entry (`buf.CopyStr` the literals).
 
 **A local holding a managed-slice field is managed too (`var at @[]T = s.f`, not `*[]T`).**  bnlint's
 `managed-to-raw-assign` rejects the raw form, and only lint sees it: the unit tests and conformance pass.  It bit
