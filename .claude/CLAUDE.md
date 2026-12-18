@@ -567,6 +567,11 @@ intended) and committed with the fix without ever being run against the fixed bu
 deferred call, decided by a pre-pass that runs before the function's locals exist) was still broken,
 and only the next validation run caught it.  Run every new test on the fixed build before committing
 it, and isolate per-path variants the same way in both directions.
+It bit again (2026-12-18) through an edit made after the test's last passing run: a form added to a
+table-driven test was run only in revert checks, each of which failed as expected, and the batch's full
+suite failed on it -- its source went fifth into the sources list and its message last into the messages
+list.  Run the test with the whole fix after every edit to it, before its revert checks, and add a
+table's entry to each of its parallel lists at the same index.
 
 **Revert-check each site a fix changes, not only the fix as a whole.**  A changed site that no test fails
 without is untested or does nothing.  This bit (2026-12-08): a cascade fix changed a dozen guards, and its
@@ -630,6 +635,11 @@ A test package's helpers are its own: one package's tests may define `fail` or `
 sibling's not.  It bit (2026-12-03): a new asm/x64/sys test called `fail(...)`, which x64's and avx's tests
 define and sys's do not (they build failures with `buf.Concat`), and the package failed to compile in the
 validation run.  Grep the package's `_test.bn` files for a helper before a new test uses it.
+
+**A conformance test imports only `pkg/builtins/*` (and its own fixtures): print with `pkg/builtins/testing`'s
+`Println`, never `pkg/std/fmt`.**  Hygiene's `conformance-imports` check rejects anything else, and only
+hygiene sees it: the test passes in every mode.  This bit (2026-12-18): a new test printed with `fmt.Println`,
+and hygiene failed at the end of a batch's validation run.
 
 **A conformance test's checks must fit a 32-bit `int` — `int` is 32 bits on arm32.**  This has bitten: a
 test packed seven two-digit values into one `int` (`seen = seen * 100 + v`, 14 digits); it passed on every
