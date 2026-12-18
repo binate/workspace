@@ -1011,6 +1011,8 @@ scripts succeeded.  The script prints its own last line: drop the pipe, never th
 It bit (2026-12-16): a todo filing ran as `file32.py --write | tail -1 ; git diff --numstat`, the commit not in
 the command at all, and the claim sat written and uncommitted in the shared checkout for half a minute.  The
 chain is `script --write && git add && git commit && git push`, in that one command, every time.
+It nearly bit again (2026-12-18) in a worktree: `apply5.py --write | tail -1 && git add && git commit` made a
+local WIP commit; the script succeeded.  An apply script that writes the tree is chained bare too.
 
 **When GitHub has been unreachable, confirm it answers right before the cherry-pick (`git -C
 ~/binate/binate ls-remote origin HEAD`), and if the push still fails after the cherry-pick, retry the push at
