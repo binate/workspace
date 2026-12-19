@@ -1681,6 +1681,11 @@ It bit again (2026-12-10): asking whether to add an expected-fail test for a bug
 markers in about 13 modes and would go stale, as a reason against it; conformance/run.sh takes one `.xfail.all` for
 a test failing in every mode, and the last expected-fail test on main had used it.  Read the runner's help before
 saying what a test costs.
+It bit again (2026-12-18): an option said the `len` gate walking a receiver's type would make `var V = W.m()`
+(T reading V) a cycle in every order; main accepted it through the checker's member selection, which reads
+only T's declaration for a field of the name (readyMemberBase), so the gate never saw it.  The user chose that
+option, and it was asked again.  Before an option says a change fixes a behavior, find the code that produces
+that behavior.
 
 **Before recommending an option, look for a decision the user already made on the same question.**  This has
 bitten (2026-10-30): asked whether uses in a new generic instance's body should make a parked REPL declaration wait,
