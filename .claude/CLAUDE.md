@@ -1500,6 +1500,9 @@ managed fields before the validation run.
 It bit again (2026-11-30), the next day, in a unit test: `var d *[]@ast.Decl = bn.Decls` (a parsed file's
 declarations, indexed by the test), and bnlint-self and hygiene failed at the end of the run again.  Test code is
 linted too: check each local a new test binds to a field or a call's result.
+It bit again (2026-12-20) as a parameter: a walk helper took the name it looks up as `name @[]char` and only
+read it; lint's `borrowable-char-param` flagged it in bnlint-self and hygiene, the last steps of a validation
+run.  A parameter that only reads a name is `*[]readonly char`; run `lint.sh` before the run, not after.
 
 ### Builder Compatibility Constraint
 
