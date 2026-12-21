@@ -1023,6 +1023,8 @@ the command at all, and the claim sat written and uncommitted in the shared chec
 chain is `script --write && git add && git commit && git push`, in that one command, every time.
 It nearly bit again (2026-12-18) in a worktree: `apply5.py --write | tail -1 && git add && git commit` made a
 local WIP commit; the script succeeded.  An apply script that writes the tree is chained bare too.
+It nearly bit again (2026-12-21), three days later: `apply3b.py --write | tail -1 && git add && git commit --amend`
+folded a fix's second step into a WIP commit; the script succeeded.  Read the chain for `|` before sending it.
 
 **When GitHub has been unreachable, confirm it answers right before the cherry-pick (`git -C
 ~/binate/binate ls-remote origin HEAD`), and if the push still fails after the cherry-pick, retry the push at
