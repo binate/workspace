@@ -572,6 +572,9 @@ table-driven test was run only in revert checks, each of which failed as expecte
 suite failed on it -- its source went fifth into the sources list and its message last into the messages
 list.  Run the test with the whole fix after every edit to it, before its revert checks, and add a
 table's entry to each of its parallel lists at the same index.
+It bit again (2026-12-21): a review round's new part of a test took its expected error from the reviewer's
+whole-build probe; the test loads the `.bni` alone, which reports none, and the batch-end run failed on it.  A
+reviewer's output comes from the reviewer's setup: run the part in the test's own before the validation run.
 
 **Revert-check each site a fix changes, not only the fix as a whole.**  A changed site that no test fails
 without is untested or does nothing.  This bit (2026-12-08): a cascade fix changed a dozen guards, and its
