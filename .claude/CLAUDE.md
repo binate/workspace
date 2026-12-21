@@ -1445,6 +1445,11 @@ left out with no error at all, so a `.bni` with a genuinely missing method compi
 missed it; an existing unit test caught it in the validation run.  Before making a report quiet because another
 error stands for it, follow that error through `reportCheckError`'s drops (a blocked frame, an absorbed duplicate, a
 held report), not only to the function that makes it.
+It bit again (2026-12-21) as a copy of a rule: a cascade helper retrying a rejected assignment decayed a named
+side to its `Underlying`, recursively, as AssignableTo's loop seemed to.  That loop decays only to an unnamed
+composite (a named type over a mistake stays decided beside a scalar) and loops, never recursing, through a chain
+of names; the copy hid a genuine "cannot assign" and overflowed the stack on a 100,000-name chain, both caught
+by the package's suite.  A helper mirroring another's rule copies its guards and its loop, comments included.
 
 ### An Optimization Keyed on "Nothing Touches X After This Point" Must Account for Loops
 
