@@ -730,6 +730,8 @@ next call.
 It nearly bit again (2026-12-11): a heredoc fixing a paragraph file for a todo note failed its width check, and the
 `pull && note.py --write && add && commit && push` on the line after it ran -- stopped only by the note script's own
 width check, before writing.  A fix to a script's input and the script's run are two calls.
+It nearly bit again (2026-12-21): an inline heredoc fixing a doc comment, then `git add && git commit` (a
+local fixup) on the line after it; the script succeeded.  An inline edit and its commit are two calls too.
 
 **A command meant to LOOK must contain nothing that DELETES.**  This has bitten: a line written to list my
 saved branches (`git branch --list …`) also carried a `git branch -D <saved-draft-branch>` — the deletion
