@@ -697,6 +697,9 @@ It nearly bit again (2026-12-03) as a race: a script appending tests to a file a
 file's expected outputs were sent in one message; each reads the whole file and writes it back, so the later
 write could have dropped the other's edit (the append happened to finish first).  Two scripts that write one
 file go in separate messages.
+It nearly bit twice more (2026-12-21): a test run sent beside the script writing the test (the script stopped
+on a line check, and the run tested nothing), and a review agent sent beside the Write of its brief (the Write
+finished first).  A call that reads what another call writes goes in the next message.
 It bit a fifth time (2026-10-27): one heredoc script edited a source file, then failed its check on a second
 file (a scratchpad test draft), and the apply script on the line after the heredoc wrote the tests from the
 unupdated draft.  A script that edits several files checks every edit before writing any of them.
