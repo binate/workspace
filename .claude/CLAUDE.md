@@ -170,6 +170,14 @@ Concretely:
 - Surface discoveries and discuss their broader implications with the user, rather than unilaterally picking a local workaround and grinding on. The user owns the higher-level direction.
 - "I completed the sub-task" is not success if you bulldozed past what it taught you. Bring the learning back; let it re-shape the plan.
 
+**When review rounds of one fix keep finding new corners, look for their shared root before adding machinery.**
+This bit (2026-12-21): a cascade fix reading each alias of the error type as one type took three review rounds -- an
+`Identical`-based read hid genuine errors, pinning each reading in turn crashed on a reading holding its own alias,
+and the strict rule still hid errors -- and each round's leftovers traced to one cause no walk could fix: mistakes
+have no identity in the type model (one TYP_ERROR singleton, which `Identical`, `IdenticalStrict` and instance
+interning all equate).  After a second round of new findings in one area, ask what they share, and put that root to
+the user rather than building the next round.
+
 ### Don't Unilaterally Defer Scope
 
 When a multi-step task includes a piece that looks hard, **do not** quietly carve it out and label it "deferred" / "follow-up" / "non-goal" without the user's explicit decision. This includes baking the deferral into a plan doc upfront so that the plan itself reads as already-ratified.
