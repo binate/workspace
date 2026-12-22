@@ -1252,6 +1252,9 @@ which already had `countCallsTo(blk, name)`; the package's test build failed.  T
 It bit again (2026-11-28): extending an index, a helper `bniMethodKey(typeName, name)` went into check's
 bni_decl_index.bn beside bni_member_read.bn's `bniMethodKey(d)`; the names of the series' earlier commits had been
 grepped, this commit's were not, and a validation run stopped at its first build.  Grep each commit's new names.
+It bit again (2026-12-22): rewriting a change after its review, a sweep helper `namesInstance(d)` went into check beside
+check_instance_context.bn's `namesInstance(msg, label)`, and the validation run stopped at its gen1 build.  A rewrite's
+new names are new names: grep each before the first build.
 
 **A new `.bn` file needs a `_test.bn` of its own** -- hygiene's `test-coverage` check looks for it by name, even
 when the new file's tests are written into another test file.  This bit (2026-11-01): the tests of a new
