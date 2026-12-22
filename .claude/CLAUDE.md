@@ -1737,6 +1737,11 @@ value read from a later label, a difference across an alignment) was written, va
 plan-aa64-asm-symbols.md decision (a) "Anywhere" (2026-10-05: label differences a superset of clang) turned up,
 and the commit was archived.  An entry's stated fix is a claim too: before a fix's first line, grep the plan docs'
 "Decided" lines and the done log for its area.
+It bit again (2026-12-22): three questions on making a method selected on a package variable ready its type
+("Next commit", "Value only", "Include them now") called the cycle forms "per spec as written" and offered "a method
+call needs only the receiver type's declaration" as a spec change; the user had decided exactly that on 2026-11-01
+(`V.M()` in T's own length is valid, binate `9250bf678`).  Implementing the choices failed 25 check tests.  Before
+a question changes what a form means, grep the done log for the form (`V.M()`) and the tests it would flip.
 
 **A bug with an obvious fix is OPEN, not NEEDS DECISION.**  NEEDS DECISION is for a real choice the user owns (a
 design alternative, a scope or a language question).  This bit (2026-11-02): three pre-existing target-setup bugs
