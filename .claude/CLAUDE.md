@@ -1749,6 +1749,9 @@ It bit again (2026-12-22): three questions on making a method selected on a pack
 call needs only the receiver type's declaration" as a spec change; the user had decided exactly that on 2026-11-01
 (`V.M()` in T's own length is valid, binate `9250bf678`).  Implementing the choices failed 25 check tests.  Before
 a question changes what a form means, grep the done log for the form (`V.M()`) and the tests it would flip.
+It bit again the same day, in the question that put that conflict to the user: it cited the 2026-11-01 decision and
+left out the 2026-12-20 one ("Cycle, as written", landed in binate `ca9de630b`), so the answer reversed landed tests
+the question never named, and it was asked a third time.  List every decision on the form, landed ones included.
 
 **A bug with an obvious fix is OPEN, not NEEDS DECISION.**  NEEDS DECISION is for a real choice the user owns (a
 design alternative, a scope or a language question).  This bit (2026-11-02): three pre-existing target-setup bugs
