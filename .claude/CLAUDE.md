@@ -1717,6 +1717,13 @@ It bit again (2026-12-18): an option said the `len` gate walking a receiver's ty
 only T's declaration for a field of the name (readyMemberBase), so the gate never saw it.  The user chose that
 option, and it was asked again.  Before an option says a change fixes a behavior, find the code that produces
 that behavior.
+It bit again (2026-12-22): asking whether to keep a REPL sweep's re-check of parked impls, I said an impl's recorded
+instance goes stale only through a rebinding that already releases it for a re-check, so the re-check was redundant
+(the check suite passed without it), and the user chose to drop it.  The release happens, but the sweep forms its
+groups from the impls' keys before it re-checks them, so an impl and a method both waiting on an import never
+resolved -- shown by a review session I had in hand and ran only afterwards.  Before calling a site redundant, run
+every end-to-end probe at hand against a build without it, and check WHEN the covering mechanism runs, not only that
+it does.
 
 **Before recommending an option, look for a decision the user already made on the same question.**  This has
 bitten (2026-10-30): asked whether uses in a new generic instance's body should make a parked REPL declaration wait,
