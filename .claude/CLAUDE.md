@@ -1051,6 +1051,8 @@ It nearly bit again (2026-12-18) in a worktree: `apply5.py --write | tail -1 && 
 local WIP commit; the script succeeded.  An apply script that writes the tree is chained bare too.
 It nearly bit again (2026-12-21), three days later: `apply3b.py --write | tail -1 && git add && git commit --amend`
 folded a fix's second step into a WIP commit; the script succeeded.  Read the chain for `|` before sending it.
+It nearly bit again (2026-12-25) in a worktree: `pick2.py --write | tail -2 && apply_ci.py --write`, two days
+after that note; the script succeeded.
 
 **When GitHub has been unreachable, confirm it answers right before the cherry-pick (`git -C
 ~/binate/binate ls-remote origin HEAD`), and if the push still fails after the cherry-pick, retry the push at
@@ -1603,6 +1605,9 @@ remove the output path first and stop when the build fails.
 It bit again the same day: a test reworked to report every failing case passed `fails.String()` (a `@[]readonly
 char`) to `fail`, which takes a `@[]char`, and the revert-check run started with it uncompiled; every build in the
 run failed.  After the last edit to a test, compile its package before starting the run -- every time.
+It bit again (2026-12-25): a drafted check test passed `nil` to `slices.Append[@[]char]`, whose `@[]@[]char`
+takes no nil; the draft's `bnfmt --check` parsed it, and the validation run's check build, bnlint-self and
+hygiene's lint all failed on it.  A test drafted in the scratchpad compiles before the run, every time.
 
 **Do not select a field straight off a `bit_cast` (`bit_cast(@T, p).f`) in BUILDER-compiled code — bind it to a
 local first (`var d @T = bit_cast(@T, p)`, then `d.f`), the tree's idiom.**  A BUILDER older than binate `ab2e981a`
