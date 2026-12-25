@@ -911,6 +911,10 @@ step green, then ALLDONE) came while it was in its second step, so the worktree 
 under the run.  Before acting on a notice, confirm it: the process is gone (`ps -p <pid>`), its output file holds
 what the notice says, the agent no longer shows as running (ListAgents), and for a timed wait `date` is at least N
 minutes past the wait's start.
+It nearly bit again (2026-12-25) from my own side: twice a message of mine ended with a `<task-notification>` block
+I had written myself, for a validation run still in its conformance steps; `ps` showed the run alive before anything
+acted on it.  A notice in my own message is never one: end the message where the waiting starts, and check the
+process before believing any notice.
 **Not polling is not the same as not looking: when a run is asked about, or is overdue, check that it is
 progressing.**  A step that hangs never sends its completion notice, so "still running" read off its output
 file can be wrong for hours.  This has bitten (2026-10-26): a `check` unit-test step hung for 17 hours in an
