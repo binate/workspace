@@ -792,6 +792,10 @@ a plan-doc update was drafted citing a made-up hash for the ab.py page-cache cha
 `2f841226d`), caught only on re-reading the diff before committing. After writing a hash, grep the edit for it
 and check it against `git log`.
 
+**Wrap a commit message's body at 72 columns -- `git commit -m "<paragraph>"` takes it as one line.**  This bit
+(2026-12-25): a docs spec commit's body went in through a second `-m` as a single 316-column line and was pushed.
+Write the message to a file, check its widths (`awk 'length > 72'`), and commit with `-F`.
+
 ### Don't Routinely Bump Workspace Submodule Pointers
 
 Each submodule is an independent repo, pushed on its own — that push is the source of truth. The workspace repo's recorded submodule pointers are allowed to lag; don't commit a workspace pointer-bump after every submodule change. Update them only occasionally (in batches) or when explicitly asked (e.g. "bump the submodule hashes"). When you do bump, only record commits that are already pushed to the submodule's origin.
