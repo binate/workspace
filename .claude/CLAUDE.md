@@ -1608,6 +1608,9 @@ run failed.  After the last edit to a test, compile its package before starting 
 It bit again (2026-12-25): a drafted check test passed `nil` to `slices.Append[@[]char]`, whose `@[]@[]char`
 takes no nil; the draft's `bnfmt --check` parsed it, and the validation run's check build, bnlint-self and
 hygiene's lint all failed on it.  A test drafted in the scratchpad compiles before the run, every time.
+It bit again the same day, hours after that note: a new cmd/bni file drafted in the scratchpad compared an
+`@errors.Error` with `nil` (Binate tests it with `present`), and every build in the validation run failed.
+Code drafted in the scratchpad is no different: compile its package before starting the run.
 
 **Do not select a field straight off a `bit_cast` (`bit_cast(@T, p).f`) in BUILDER-compiled code — bind it to a
 local first (`var d @T = bit_cast(@T, p)`, then `d.f`), the tree's idiom.**  A BUILDER older than binate `ab2e981a`
