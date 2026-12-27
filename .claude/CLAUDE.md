@@ -721,6 +721,10 @@ whose text bnfmt had re-wrapped.  Collect every file's edits in memory, assert t
 It bit again (2026-12-07), in an inline fix of a source file and its test: the script wrote the source, then its
 assertion on the test's line failed -- bnfmt had wrapped that line -- and the edit stood half applied.  The
 multi-file edit scripts of that day asserted first; a two-file quick fix needs it as much.
+It bit again (2026-12-27): a two-file test edit wrote the first file, then its width check, run over both
+files only after that write, stopped on the first file's own new line, so the second edit never went in;
+a `bnfmt -w` after it on a `;` then reformatted the half-made draft.  Check every file's new text, widths
+included, before the first write.
 It bit again (2026-11-30) at the write itself: a script making two new packages wrote ten files, then failed to
 open `x64/atomic/atomic.bn` (its directory did not exist yet), and the ten had to be restored from HEAD.  Create
 each new directory before the first write, and have the dry run check that every file's directory exists or is
