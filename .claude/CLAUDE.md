@@ -1545,6 +1545,9 @@ linted too: check each local a new test binds to a field or a call's result.
 It bit again (2026-12-20) as a parameter: a walk helper took the name it looks up as `name @[]char` and only
 read it; lint's `borrowable-char-param` flagged it in bnlint-self and hygiene, the last steps of a validation
 run.  A parameter that only reads a name is `*[]readonly char`; run `lint.sh` before the run, not after.
+It bit again (2026-12-26): a new test sliced a managed `src` into `*[]readonly char` locals (`var body
+*[]readonly char = src[at:]`), and hygiene's lint failed at the end of the validation run.  A slice of a
+managed-slice is managed too: `var body @[]char = src[at:]`.
 
 ### Builder Compatibility Constraint
 
