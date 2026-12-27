@@ -1321,6 +1321,11 @@ through `grep -i error` (`mismatched types int and uint` has no "error" in it), 
 read as the change not working.  Chain the use after the build with `&&`, or read the build's last line.
 This bit (2026-10-17): a scratch `bnfmt` built before work-5's import-annotation fix still dropped the
 `#[build]` annotations, which read as "the fix doesn't work"; a rebuild from the tree showed it working.
+A scratch bnc goes stale the same way once main moves: it compiles the tree's runtime too.  This bit
+(2026-12-27): after a landing rebase pulled in a new runtime package-descriptor layout
+(`__pkg_satfrag`), probes were built with a bnc from the old base, and every test binary spun at
+startup in `satInsert`; two probe runs timed out (about 50 minutes) before a `sample` showed where.
+After a resync that moves the base, build a fresh bnc before compiling anything against the tree.
 
 
 A before/after compiler comparison (an IR diff, an A/B timing) is valid only when both compilers are built
