@@ -1181,6 +1181,10 @@ the cherry-pick.
 ### Re-Verify a NEW xfail Against the Post-Rebase Base — a Concurrent Fix Can Make It Born-Stale
 
 When a commit you're landing **adds** an `.xfail.<mode>` marker (or marks a unit test expected-fail), the marker is only valid if the test *actually still fails on the base you cherry-pick onto*. The trap (this has bitten): you discover a failure on your starting base `A`, add an xfail, then the landing rebase moves you onto base `B` where a **concurrent worker already landed the fix** — so the test now PASSES, and you land a *born-stale* xfail (an XPASS). Hygiene does NOT catch this: the conformance runner **skips** xfail'd tests by default (no XPASS check in a normal run), and `conformance-test-numbers`/file-length/etc. don't run the test at all. A normal smoke run is silent too. So the discipline: **immediately before cherry-picking a commit that adds an xfail, re-run that one test on the post-rebase base** (`./conformance/run.sh <mode> <name>` — or temporarily remove the marker and confirm it still fails). If it now passes, a concurrent fix landed it — drop the xfail (and its todo entry) instead of landing the marker. The cost is one fast targeted run; the failure mode is a stale xfail sitting on main until someone's XPASS check goes red.
+It bit (2026-12-26) BEFORE the landing: a stack adding an int-int xfail was rebased onto six upstream checker
+commits for its last validation, which did not run that test, and was put up for landing; with no conformance run
+allowed between the approval and the push, it ran only after the landing (it still failed).  Run a new xfail's
+test in the validation after the last rebase, so the check is done before asking.
 
 ### Smoke-Test Every Package You Changed — Especially Shared, Cross-Backend Files
 
@@ -1671,6 +1675,8 @@ from git (`git diff --name-only HEAD | grep -E '\.bni?$'`), `.bni` files include
 **Read a script's argument handling before running it with a flag it may not take.**  A script that ignores an
 unknown flag runs its default action: `docs/scripts/gen-annex-a.py --help`, run to see its usage, rewrote Annex A
 (2026-11-04; the annex was current, so nothing changed).  Read the usage in the script's header instead.
+It bit again (2026-12-26): `conformance/run.sh --xpass`, a guess at its `--check-xpass`, printed the usage and ran
+no test.  Grep the script for a flag (`grep -n -- --check conformance/run.sh`) before a run that relies on it.
 
 ### Decision-Making
 
