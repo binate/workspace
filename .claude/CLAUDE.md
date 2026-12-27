@@ -1356,6 +1356,10 @@ It bit again (2026-11-23): the landing rebase of one step moved the work branch 
 next step's validation used a compiler built before that rebase as its parent; a review found the native code and
 two spec tests differing by upstream's changes.  A landing rebase moves the base too: build the next step's parent
 after it.
+It bit again (2026-12-27) as a hang: after rebasing a checker change, its unit tests were built with a bnc made
+before the rebase; upstream had given the runtime's `__pkg_satfrag` node new words, so the test binary looped in
+rt's `satInsert` at startup and the check suite timed out at 40 minutes with no output.  A compiler builds against
+the tree's runtime: after a rebase, build the compiler again before building any tests with it.
 ### Never Switch a Worktree While a Background Run Uses It
 
 A conformance or unit-test run reads the worktree's files — the tests, the stdlib, the runtime — for its
