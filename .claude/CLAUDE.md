@@ -1775,6 +1775,10 @@ change.  Binate has no promotion: spec §7.4 stores an embedded field as an ordi
 method promotion from embedded fields is provided"), so the rejection was the language.  Before a reviewer's claim
 about what a construct does goes into a question, run the construct's plain form (here a promoted call in `main`)
 and grep the spec for it.
+It bit again the same day in a todo entry: a review reported a bare `const` member's error "at the explicit
+member's line", and I filed it as an open bug -- and the user agreed to an expected-fail test for it -- without
+reading the reported line against the source; it was the bare member's line, in the review's own recorded output.  A
+position in a reviewer's report is a claim too: open the file at that line before filing.
 
 **Before recommending an option, look for a decision the user already made on the same question.**  This has
 bitten (2026-10-30): asked whether uses in a new generic instance's body should make a parked REPL declaration wait,
