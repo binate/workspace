@@ -1208,8 +1208,15 @@ Example: `go run ... --test pkg/foo 2>&1 | tee /tmp/test_foo.out | tail -5` then
 <mode> $T` with a list of test names in `$T` runs one test or none, and `set -- $spec` splits nothing.  It bit three
 times on 2026-11-22 (a timing loop that timed nothing, two conformance subsets that each ran 1 test).  Put such runs
 in an `sh` script (or write `${=T}`), and read the run's passed count against the length of the list.
+It bit again (2026-12-28) as names that match nothing: a validation's conformance subset listed five spec tests by
+their bare names (`250_err_func_constraint_lender_class`, ...), which live under `spec/12-generics/`; `run.sh --exact`
+ran nothing for them and said nothing, and in two validations no one compared 98 and 99 results with 103 and 104 names.
+Count the subset's names (`wc -w`, not lines) against the run's result lines, and list each spec test by its path.
 
 **Never wait on a process with `pgrep -f <pattern>` (or kill with `pkill -f`) from a shell whose own command line contains that pattern** — the pattern matches the waiting shell itself, so `while pgrep -f "x"; do sleep 2; done` never exits (and `pkill -f` kills your own shell). This has bitten during a time-boxed landing: a `while pgrep -f "hygiene/run.sh"` wait loop spun for 10+ minutes after hygiene had already finished, blowing the landing time limit. Wait on a specific PID (`wait $pid` for a child, or `kill -0 $pid`), or poll for the job's output file instead. It recurred with `pkill -f 'level.py 3000'`, issued to stop a simulation before restarting it: the pattern matched the issuing shell, which died before running the edit queued after it. So when starting a background job you may need to stop, save `$!` to a pid file and later `kill` that PID.
+It nearly bit again (2026-12-28): a background wait for a compiler build ended on `until [ -f <file> ] || ! pgrep -f
+'f3/fix/val25.sh'`, a pattern its own command line holds, so had the build failed it would have spun until its timeout;
+it was stopped and restarted on `kill -0 <pid>` before that mattered.
 **Kill only processes you have traced to your own run -- other sessions run the same commands on this machine.**
 A `ps | grep conformance/run.sh` (or `pgrep -f`) lists every session's runs alike.  This bit (2026-12-08): after
 TaskStop of a validation run, three `conformance/run.sh` processes were still listed; I killed them, then their
