@@ -1762,6 +1762,12 @@ groups from the impls' keys before it re-checks them, so an impl and a method bo
 resolved -- shown by a review session I had in hand and ran only afterwards.  Before calling a site redundant, run
 every end-to-end probe at hand against a build without it, and check WHEN the covering mechanism runs, not only that
 it does.
+It bit again (2026-12-28): a review reported "promoted methods are not taken by their results alone" as a gap, and I
+put it to the user as a method a `len` operand calls under the decision on calls; the user chose to fix it in the
+change.  Binate has no promotion: spec §7.4 stores an embedded field as an ordinary positional field ("no field or
+method promotion from embedded fields is provided"), so the rejection was the language.  Before a reviewer's claim
+about what a construct does goes into a question, run the construct's plain form (here a promoted call in `main`)
+and grep the spec for it.
 
 **Before recommending an option, look for a decision the user already made on the same question.**  This has
 bitten (2026-10-30): asked whether uses in a new generic instance's body should make a parked REPL declaration wait,
