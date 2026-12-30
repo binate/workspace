@@ -302,6 +302,10 @@ deletion's pattern from every name the deleted code declares and every field it 
 It bit again (2026-12-07) with no caller grep at all: giving `appendParentKeys` a new parameter, I grepped the
 package for the new helpers' names, not for the changed function's callers; two unit tests called it, and the
 validation run stopped at its first build.  A changed signature gets its own whole-tree caller grep.
+It bit again (2026-12-29) with a grammar: giving the mangled names' TypeArgs a back-reference, I looked for other
+readers of the grammar in pkg, cmd, runtime, ifaces, impls, e2e and scripts, and missed
+perf/placement/layout_names.py, a Python reader of bn_I names; a review found it.  A format's readers are a
+sweep too: grep the whole tree for a token of the format (`__bn_inst__`, `N0_3_int`), every file type.
 
 **Never cap a sweep's site list with `head`.**  This has bitten: the blank-target sweep for the
 "unresolved identifier" internal error listed IR-gen's `isBlank` sites through `| head -30`, which cut off
