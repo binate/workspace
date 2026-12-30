@@ -1528,6 +1528,11 @@ It nearly bit again (2026-10-30) through a review: the reviewer's "pre-existing,
 reproduced with a compiler built from the worktree's base, and I filed it as a MAJOR entry and claimed it, while
 current main already had the fix (it landed that day).  A review's "on main" means the main its compiler was
 built from: before filing such a finding as open, reproduce it with a compiler built from current main.
+It bit again (2026-12-28) with my own change: check's suite crashed after three new tests, and I traced it to
+the generated test runner's main growing about 390 bytes a test, filed a MAJOR entry, claimed it and wrote
+the fix -- on a worktree rebased a minute before work-6's same fix (binate `a63e88fe8`) landed, 53 minutes
+before I filed; only the reorder before landing, which conflicted, showed it.  Before filing a failure as new,
+rebase onto current main and run it again, and grep the done log as well as the todo file for its cause.
 
 ### IR/Backend Boundary
 
