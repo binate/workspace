@@ -613,6 +613,11 @@ order and were removed.  One was hasVisibleField's check for a field of an insta
 the rule it keeps -- a field takes precedence over a same-named method -- but no form had a method of the field's
 name.  Without it `const K = 16 + len(bw.g(1))` took the method's `[5]int8` over the field's `[3]int8`: a wrong
 constant, no error.  A probe that backs a removal includes the forms the site's own doc names.
+It bit again from the same removal: the two `len` head reads of an instance's field (fieldHead,
+fieldHeadBase) went with it, on probes whose fields read nothing back, so reading a field along its
+chain and in full never differed; a review's `a [3][len(V)]X` (an element reading the variable) was a
+false cycle in every order.  Before removing a site that decides how much of a type is read, probe a
+type whose inner parts read back.
 
 **A test's setup check that expects an error must check WHICH error.**  This bit (2026-11-30): a test meant to undo
 an impl that failed its coverage check asserted only that some error was reported; the prompt rejects every impl on a
@@ -1225,6 +1230,10 @@ It bit again (2026-12-28) as names that match nothing: a validation's conformanc
 their bare names (`250_err_func_constraint_lender_class`, ...), which live under `spec/12-generics/`; `run.sh --exact`
 ran nothing for them and said nothing, and in two validations no one compared 98 and 99 results with 103 and 104 names.
 Count the subset's names (`wc -w`, not lines) against the run's result lines, and list each spec test by its path.
+It bit again (2026-12-30): a validation step checking that an expected-fail test still fails ran
+`run.sh --check-xpass --exact <mode> 281_...` by its bare name, which selected nothing ("0 passed, 0
+failed, 4243 skipped"), and the step's grep printed nothing, read as nothing wrong -- two runs in a row.
+A step that runs one test checks that the summary counts one.
 
 **Never wait on a process with `pgrep -f <pattern>` (or kill with `pkill -f`) from a shell whose own command line contains that pattern** — the pattern matches the waiting shell itself, so `while pgrep -f "x"; do sleep 2; done` never exits (and `pkill -f` kills your own shell). This has bitten during a time-boxed landing: a `while pgrep -f "hygiene/run.sh"` wait loop spun for 10+ minutes after hygiene had already finished, blowing the landing time limit. Wait on a specific PID (`wait $pid` for a child, or `kill -0 $pid`), or poll for the job's output file instead. It recurred with `pkill -f 'level.py 3000'`, issued to stop a simulation before restarting it: the pattern matched the issuing shell, which died before running the edit queued after it. So when starting a background job you may need to stop, save `$!` to a pid file and later `kill` that PID.
 It nearly bit again (2026-12-28): a background wait for a compiler build ended on `until [ -f <file> ] || ! pgrep -f
