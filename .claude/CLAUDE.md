@@ -658,6 +658,10 @@ and hygiene failed at the end of a batch's validation run.
 test packed seven two-digit values into one `int` (`seen = seen * 100 + v`, 14 digits); it passed on every
 64-bit mode and failed on both native arm32 modes with the value wrapped mod 2^32.  Keep a packed accumulator
 under 2^31 (at most four two-digit values), or record values in an array and print them one per line.
+A program that reads a size -- `sizeof` of a pointer, an `int` or a type holding one -- depends on the target the
+same way: run its test on an arm32 mode before landing.  It bit (2026-12-29): two generics conformance tests and a
+check unit test put such a size into a constraint's array length and gave an impl for the 64-bit size only, and
+every arm32 lane was red from their landing (binate `17cc2169e`) until a reading of CI for job times, two days on.
 
 **A deep test releases its structure a link at a time -- and drops every other holder of the links first.**  This bit
 (2026-11-04): a unit test released its 200,000-link type chain link by link, but its visited sets (`typeVisits`
