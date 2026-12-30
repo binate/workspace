@@ -608,6 +608,11 @@ It bit again the same day: a by-name-walk flag keeping an instance behind a poin
 arguments' layouts ahead read NOT CAUGHT against the change's own tests and was deleted; 27 checker tests and
 8 conformance tests failed at the batch's validation.  Probes run to back such a removal are no better: all of
 mine declared the type argument before the instance, the one order in which nothing goes wrong.
+It bit again (2026-12-29), from probes: three sites of a fix read NOT CAUGHT against nineteen probe forms in every
+order and were removed.  One was hasVisibleField's check for a field of an instance being built, and its doc names
+the rule it keeps -- a field takes precedence over a same-named method -- but no form had a method of the field's
+name.  Without it `const K = 16 + len(bw.g(1))` took the method's `[5]int8` over the field's `[3]int8`: a wrong
+constant, no error.  A probe that backs a removal includes the forms the site's own doc names.
 
 **A test's setup check that expects an error must check WHICH error.**  This bit (2026-11-30): a test meant to undo
 an impl that failed its coverage check asserted only that some error was reported; the prompt rejects every impl on a
