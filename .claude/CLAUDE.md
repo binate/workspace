@@ -124,6 +124,8 @@ that is for interoperability, not a statement of rank.
   on a scratch copy), not only measures it.
   It bit again the same day: a drafted test's local holding a generic `Box`'s declarations was named `box`;
   the dry run's `bnfmt --check` on the draft showed `expected IDENT, got box` before anything was written.
+  It bit again (2026-12-30) in a scratch probe test: a local holding a generic `Box`'s source was named
+  `box`; the probe's `bnfmt --check` showed `expected IDENT, got box` before it was built.
 
 ### Problem-Solving Approach
 
@@ -345,6 +347,9 @@ It bit again (2026-11-28) as an edit: a shell loop dropping each import its `gre
 "(^|[^.a-zA-Z_])$nm\."` found no use of removed `import "pkg/binate/ast"` from 7 files that use `ast.` dozens of
 times (a local WIP commit; a Python `re` check found it).  Decide what a script removes with Python's `re`, and have
 it print the uses it counted for each file, so a count of zero is seen before anything is written.
+It bit again (2026-12-30) as a rename: `sed -i '' 's/\bbox\b/boxDecl/g'` changed nothing (macOS's BSD sed
+has no `\b` either); the `grep -c` after it counted 0 and stopped the chain.  Rename with Python's `re`
+and a bounded pattern (`(?<![A-Za-z0-9_])box(?![A-Za-z0-9_])`).
 
 **Never sweep for a keyword in embedded source with `grep -w` (or `\b`).**  In a string literal the keyword
 often follows an escape — `"\tdefer fv()\n"` has a `t` right before `defer`, so there is no word boundary.
