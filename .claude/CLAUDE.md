@@ -126,6 +126,8 @@ that is for interoperability, not a statement of rank.
   the dry run's `bnfmt --check` on the draft showed `expected IDENT, got box` before anything was written.
   It bit again (2026-12-30) in a scratch probe test: a local holding a generic `Box`'s source was named
   `box`; the probe's `bnfmt --check` showed `expected IDENT, got box` before it was built.
+  It bit again (2026-12-31): a drafted unit-test helper's parameter holding the `.bn` line that defines
+  `Box` was named `box`; the dry run's `bnfmt --check` of the draft stopped on it before anything was written.
 
 ### Problem-Solving Approach
 
