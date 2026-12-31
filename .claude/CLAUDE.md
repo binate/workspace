@@ -1979,6 +1979,9 @@ It bit again (2026-12-17): a new test assembled its programs with `buf.Concat` f
 the next piece wrote again; the dry run's `bnfmt --check` of the test file parsed only the pieces, and a full-suite
 run and eight revert checks stopped at the test's "does not parse" panic.  A program a test assembles is checked
 assembled: the dry run builds each one as the test does and parses it.
+It bit again (2026-12-30): two new tests passed their declarations to `varOrderSrc`, which joins them as given,
+with no newline at their ends; the dry run's `bnfmt` parsed the test file only, and both tests panicked on
+`expected ;, got func` in the next run.  Join a test's pieces in the dry run exactly as its helper does.
 
 ### A Spec Edit Regenerates `spec/rule-ids.txt` in the Same Commit
 
