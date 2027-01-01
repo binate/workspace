@@ -128,6 +128,8 @@ that is for interoperability, not a statement of rank.
   `box`; the probe's `bnfmt --check` showed `expected IDENT, got box` before it was built.
   It bit again (2026-12-31): a drafted unit-test helper's parameter holding the `.bn` line that defines
   `Box` was named `box`; the dry run's `bnfmt --check` of the draft stopped on it before anything was written.
+  It bit again the same day: a drafted test helper's parameter holding the declaration of `Box` was named
+  `box`; the draft's dry-run `bnfmt` stopped on it before anything was written.
 
 ### Problem-Solving Approach
 
@@ -625,6 +627,11 @@ fieldHeadBase) went with it, on probes whose fields read nothing back, so readin
 chain and in full never differed; a review's `a [3][len(V)]X` (an element reading the variable) was a
 false cycle in every order.  Before removing a site that decides how much of a type is read, probe a
 type whose inner parts read back.
+It bit the other way (2026-12-31), in reports to the user: a site was said to have a test, from what its
+probe was written to show, and the probe's revert run showed no difference; and a new report over
+`<error>` was called a cascade to suppress, from a comparison with main, when its type was past the limit
+whatever the mistake stood for.  Say a site is caught only after its revert run, and call an error a cascade
+only when the mistake decides it.
 
 **A test's setup check that expects an error must check WHICH error.**  This bit (2026-11-30): a test meant to undo
 an impl that failed its coverage check asserted only that some error was reported; the prompt rejects every impl on a
