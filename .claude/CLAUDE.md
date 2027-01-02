@@ -1572,6 +1572,10 @@ the generated test runner's main growing about 390 bytes a test, filed a MAJOR e
 the fix -- on a worktree rebased a minute before work-6's same fix (binate `a63e88fe8`) landed, 53 minutes
 before I filed; only the reorder before landing, which conflicted, showed it.  Before filing a failure as new,
 rebase onto current main and run it again, and grep the done log as well as the todo file for its cause.
+It bit again (2027-01-02) in a self-drive batch: a `.bni` bug found while fixing another (a `len` operand's call
+of a function not defined yet, "undefined") was filed, claimed and fixed as a commit of the batch on a worktree
+behind main, where another session's fix of it (binate `d9945fe21`) had landed the day before.  A bug
+found mid-batch is a new filing too: fetch main and read its log since the worktree's base before filing it.
 
 ### IR/Backend Boundary
 
